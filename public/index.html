@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinPy Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+    <div class="app-wrapper">
+        <header>
+            <div class="brand">
+                <i class="ph-fill ph-wallet"></i>
+                <h1>FinPy</h1>
+            </div>
+            <div class="month-nav">
+                <button class="nav-btn" onclick="mudarMes(-1)"><i class="ph-bold ph-caret-left"></i></button>
+                <span id="displayMes">Carregando...</span>
+                <button class="nav-btn" onclick="mudarMes(1)"><i class="ph-bold ph-caret-right"></i></button>
+            </div>
+        </header>
+        <div class="stats-grid">
+            <div class="stat-card total-card">
+                <small>Saldo Disponível</small>
+                <div id="saldoTotal" class="value">R$ 0,00</div>
+            </div>
+            <div class="stat-card">
+                <small>Entradas</small>
+                <div id="totalEntradas" class="value" style="color: var(--success-text)">R$ 0,00</div>
+            </div>
+            <div class="stat-card">
+                <small>Saídas (Pagas)</small>
+                <div id="totalSaidas" class="value" style="color: var(--danger-text)">R$ 0,00</div>
+            </div>
+        </div>
+
+        <div class="actions-bar">
+            <button onclick="abrirModal()" class="btn-primary">
+                <i class="ph-bold ph-plus"></i> Nova Transação
+            </button>
+            <a href="../src/gerador_pdf.php" target="_blank" class="btn-ghost">
+                <i class="ph-bold ph-file-pdf"></i> Relatório PDF
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Descrição</th>
+                        <th>Categoria</th>
+                        <th>Valor</th>
+                        <th>Status</th>
+                        <th style="text-align: right;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaTransacoes"></tbody>
+            </table>
+            <div id="feedback" style="padding:40px; text-align:center; color: #999; display:none;">
+                Nenhuma movimentação neste mês.
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalTransacao">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Adicionar Movimentação</h2>
+                <button class="btn-close" onclick="fecharModal()"><i class="ph-bold ph-x"></i></button>
+            </div>
+
+            <form id="formFinancas">
+                <div class="input-group">
+                    <label>O que é?</label>
+                    <div style="display: flex; gap: 10px;">
+                        <select id="tipo" class="input-control" onchange="ajustarFormulario()">
+                            <option value="despesa">Saída (Gasto)</option>
+                            <option value="receita">Entrada (Ganho)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Descrição</label>
+                    <input type="text" id="descricao" class="input-control" placeholder="Ex: Mercado, Salário..."
+                        required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="input-group">
+                        <label>Valor (R$)</label>
+                        <input type="number" step="0.01" id="valor" class="input-control" placeholder="0.00" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Data</label>
+                        <input type="date" id="data" class="input-control" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Classificação</label>
+                    <select id="classificacao" class="input-control">
+                        <option value="variavel">Variável</option>
+                        <option value="fixa">Fixa</option>
+                        <option value="divida">Dívida</option>
+                        <option value="extra">Extra</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Categoria (Tag)</label>
+                    <input type="text" id="categoria" class="input-control" placeholder="Ex: Alimentação">
+                </div>
+
+                <!-- Checkbox Inteligente -->
+                <div id="divPago" class="input-group"
+                    style="display: flex; align-items: center; gap: 10px; background: #f0f0f0; padding: 10px; border-radius: 8px;">
+                    <input type="checkbox" id="pago" style="width: 20px; height: 20px; cursor: pointer;">
+                    <label for="pago" style="margin:0; cursor: pointer;">Já foi pago?</label>
+                </div>
+
+                <button type="submit" class="btn-primary"
+                    style="width: 100%; justify-content: center; margin-top: 10px;">
+                    Salvar Transação
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
